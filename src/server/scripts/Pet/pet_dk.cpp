@@ -24,6 +24,8 @@
 #include "ScriptedCreature.h"
 #include "SpellAuraEffects.h"
 #include "SpellHistory.h"
+#include "SpellInfo.h"
+#include "SpellMgr.h"
 #include "SpellScript.h"
 #include "SpellScriptLoader.h"
 /*
@@ -50,6 +52,9 @@ enum DeathKnightSpells
     SPELL_GHOUL_FRENZY              = 62218,
     // Gargoyle
     SPELL_GARGOYLE_STRIKE           = 51963,
+    // Army of the Dead (both are already template spells of creature 24207)
+    SPELL_DK_GHOUL_CLAW             = 47468,
+    SPELL_DK_GHOUL_LEAP             = 47482,
 };
 
 struct npc_pet_dk_ebon_gargoyle : ScriptedAI
@@ -383,6 +388,41 @@ struct npc_pet_dk_army_of_the_dead : public AggressorAI
                 }
             }
             return;
+        }
+
+        Unit* victim = me->GetVictim();
+        if (!victim)
+            return;
+
+        if (!me->IsActionPreventedByCasting())
+        {
+            SpellInfo const* leapInfo = sSpellMgr->GetSpellInfo(SPELL_DK_GHOUL_LEAP);
+            if (leapInfo && !me->GetSpellHistory()->HasCooldown(SPELL_DK_GHOUL_LEAP))
+            {
+                float distance = me->GetDistance(victim);
+                if (distance > leapInfo->GetMinRange(false) && distance <= leapInfo->GetMaxRange(false))
+                {
+                    if (DoCast(victim, SPELL_DK_GHOUL_LEAP) == SPELL_CAST_OK)
+                    {
+                        me->GetSpellHistory()->AddCooldown(SPELL_DK_GHOUL_LEAP, 0,
+                            Milliseconds(leapInfo->GetRecoveryTime()));
+                        return;
+                    }
+                }
+            }
+
+            if (me->IsWithinMeleeRange(victim) && !me->GetSpellHistory()->HasCooldown(SPELL_DK_GHOUL_CLAW))
+            {
+                if (SpellInfo const* clawInfo = sSpellMgr->GetSpellInfo(SPELL_DK_GHOUL_CLAW))
+                {
+                    if (DoCastVictim(SPELL_DK_GHOUL_CLAW) == SPELL_CAST_OK)
+                    {
+                        me->GetSpellHistory()->AddCooldown(SPELL_DK_GHOUL_CLAW, 0,
+                            Milliseconds(clawInfo->GetRecoveryTime()));
+                        return;
+                    }
+                }
+            }
         }
 
         DoMeleeAttackIfReady();
