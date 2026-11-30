@@ -28,6 +28,7 @@
 #include "SharedDefines.h"
 #include "SpellAuraDefines.h"
 #include "SpellDefines.h"
+#include "SpellHistoryCompat.h"
 #include "ThreatManager.h"
 #include "UnitDefines.h"
 #include "UnitUtils.h"
@@ -668,6 +669,10 @@ SpeedOpcodePair SetSpeed2Opc_table[MAX_MOVE_TYPE] =
 class Unit : public WorldObject
 {
 public:
+    // BEGIN TEMPORARY SPELLHISTORY COMPAT (remove with SpellHistoryCompat.h)
+    AC_SPELLHISTORY_COMPAT_MEMBERS
+    // END TEMPORARY SPELLHISTORY COMPAT
+
     typedef std::unordered_set<Unit*> AttackerSet;
     typedef std::set<Unit*> ControlSet;
 
