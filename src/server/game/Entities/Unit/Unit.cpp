@@ -2265,8 +2265,6 @@ bool Unit::IsDamageReducedByArmor(SpellSchoolMask schoolMask, SpellInfo const* s
     if ((schoolMask & SPELL_SCHOOL_MASK_NORMAL) == 0)
         return false;
 
-    // set for spells with "ignores armor" in the tooltip (spell_custom_attr) and for every spell
-    // carrying a bleed effect (SpellMgr::LoadSpellInfoCustomAttributes)
     return !spellInfo || !spellInfo->HasAttribute(SPELL_ATTR0_CU_IGNORE_ARMOR);
 }
 

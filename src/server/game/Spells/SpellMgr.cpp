@@ -3311,13 +3311,12 @@ void SpellMgr::LoadSpellInfoCustomAttributes()
         if (!spellInfo)
             continue;
 
-        // spells carrying a bleed effect ignore armor entirely: the direct damage path aggregates all
-        // effects into one value, so it cannot tell which effect produced the damage
-        if (spellInfo->GetAllEffectsMechanicMask() & (1ULL << MECHANIC_BLEED))
-            spellInfo->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
-
         for (uint8 j = 0; j < MAX_SPELL_EFFECTS; ++j)
         {
+            // all bleed effects and spells ignore armor
+            if (spellInfo->GetEffectMechanicMask(j) & (1ULL << MECHANIC_BLEED))
+                spellInfo->AttributesCu |= SPELL_ATTR0_CU_IGNORE_ARMOR;
+
             switch (spellInfo->Effects[j].ApplyAuraName)
             {
                 case SPELL_AURA_MOD_INVISIBILITY:
