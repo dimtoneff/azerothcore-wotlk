@@ -31,8 +31,8 @@
 #include "Duration.h"
 #include "GossipDef.h"
 #include "Optional.h"
-#include "QueryHolder.h"
 #include "Packet.h"
+#include "QueryHolder.h"
 #include "SharedDefines.h"
 #include "World.h"
 #include <array>
