@@ -8779,9 +8779,61 @@ bool ObjectMgr::IsValidSpawnEntry(SpawnObjectType type, ObjectGuid::LowType spaw
     return true;
 }
 
+// Compatibility for modules that still read creature_multispawn's two alternates.
+// `spawn_entry` can hold more than two, so only the first two non-own entries fill them.
+static void ApplyLegacySpawnEntryIds(CreatureData& data, SpawnEntryList const* entries)
+{
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(push)
+#pragma warning(disable : 4996)
+#endif
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
+    data.id2 = 0;
+    data.id3 = 0;
+
+    if (entries)
+        for (SpawnEntryChoice const& choice : *entries)
+        {
+            if (choice.entry == data.id)
+                continue;
+            if (!data.id2)
+                data.id2 = choice.entry;
+            else if (!data.id3)
+            {
+                data.id3 = choice.entry;
+                break;
+            }
+        }
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic pop
+#endif
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(pop)
+#endif
+}
+
 uint32 ObjectMgr::LoadSpawnEntriesOfType(SpawnObjectType type, ObjectGuid::LowType spawnId /*= 0*/)
 {
     SpawnEntryContainer& store = _spawnEntryStore[type];
+
+    auto syncLegacyIds = [this](ObjectGuid::LowType guid)
+    {
+        auto itr = _creatureDataStore.find(guid);
+        if (itr == _creatureDataStore.end())
+            return;
+        ApplyLegacySpawnEntryIds(itr->second, GetSpawnEntries(SPAWN_TYPE_CREATURE, guid));
+    };
+    auto syncLegacyStore = [&]()
+    {
+        if (spawnId)
+            syncLegacyIds(spawnId);
+        else
+            for (auto const& itr : _creatureDataStore)
+                syncLegacyIds(itr.first);
+    };
 
     WorldDatabasePreparedStatement* stmt;
     if (spawnId)
@@ -8800,7 +8852,11 @@ uint32 ObjectMgr::LoadSpawnEntriesOfType(SpawnObjectType type, ObjectGuid::LowTy
     PreparedQueryResult result = WorldDatabase.Query(stmt);
 
     if (!result)
+    {
+        if (type == SPAWN_TYPE_CREATURE)
+            syncLegacyStore();
         return 0;
+    }
 
     uint32 count = 0;
     do
@@ -8853,6 +8909,9 @@ uint32 ObjectMgr::LoadSpawnEntriesOfType(SpawnObjectType type, ObjectGuid::LowTy
     else
         for (auto const& [guid, entries] : store)
             checkOwnEntry(guid, entries);
+
+    if (type == SPAWN_TYPE_CREATURE)
+        syncLegacyStore();
 
     return count;
 }

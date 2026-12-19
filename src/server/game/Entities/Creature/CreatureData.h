@@ -368,8 +368,30 @@ typedef std::unordered_map<uint32, EquipmentInfoContainerInternal> EquipmentInfo
 // from `creature` table
 struct CreatureData : public SpawnData
 {
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(push)
+#pragma warning(disable : 4996)
+#endif
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
     CreatureData() : SpawnData(SPAWN_TYPE_CREATURE) {}
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic pop
+#endif
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(pop)
+#endif
     uint32 id{0};                                              // entry in creature_template
+    // Compatibility for modules that still read creature_multispawn's two
+    // alternates. Filled from `spawn_entry` after it loads.
+    [[deprecated("temporary creature_multispawn compat shim - use GetSpawnEntries(); "
+                 "remove after 2026-12-31")]]
+    uint32 id2{0};
+    [[deprecated("temporary creature_multispawn compat shim - use GetSpawnEntries(); "
+                 "remove after 2026-12-31")]]
+    uint32 id3{0};
     uint32 displayid{0};
     int8 equipmentId{0};
     uint32 spawntimesecs{0};
