@@ -79,8 +79,10 @@ namespace SpellHistoryCompat
     inline uint32 GetRemainingSpellCooldown(SpellHistory const* history, uint32 spellId)
     {
         SpellHistory::CooldownStorageType const& cooldowns = history->GetSpellCooldowns();
-        auto itr = cooldowns.find(spellId);
-        if (itr == cooldowns.end())
+        // Cooldowns are keyed by spell and item entry; legacy callers only know the spell.
+        // Use the spell's first entry: the spell itself, else its first item entry.
+        auto itr = cooldowns.lower_bound(SpellHistory::SpellCooldownKey{spellId, 0});
+        if (itr == cooldowns.end() || itr->first.SpellId != spellId)
             return 0;
 
         auto now = GameTime::GetSystemTime();
@@ -96,16 +98,17 @@ namespace SpellHistoryCompat
     {
         SpellCooldowns snapshot;
         uint32 now = static_cast<uint32>(GameTime::GetGameTimeMS().count());
-        for (auto const& [spellId, entry] : history->GetSpellCooldowns())
+        // Keyed by spell only: a spell held by several items collapses to its first entry.
+        for (auto const& [key, entry] : history->GetSpellCooldowns())
         {
             SpellCooldown cooldown;
-            cooldown.end = now + GetRemainingSpellCooldown(history, spellId);
+            cooldown.end = now + GetRemainingSpellCooldown(history, key.SpellId);
             cooldown.category = static_cast<uint16>(entry.CategoryId);
             cooldown.itemid = entry.ItemId;
             cooldown.maxduration = 0;
             cooldown.needSendToClient = true;
             cooldown.sendToSpectator = entry.SpectatorDuration != 0;
-            snapshot.emplace(spellId, cooldown);
+            snapshot.emplace(key.SpellId, cooldown);
         }
         return snapshot;
     }
@@ -125,7 +128,7 @@ namespace SpellHistoryCompat
     { \
         GetSpellHistory()->AddCooldown(spellId, itemId, std::chrono::milliseconds(durationMs)); \
         if (forceSendToSpectator) \
-            GetSpellHistory()->AnnounceToSpectators(spellId, durationMs); \
+            GetSpellHistory()->AnnounceToSpectators(SpellHistory::SpellCooldownKey{spellId, 0}, durationMs); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
                  "ResetCooldown(); remove after 2026-12-31")]] \
