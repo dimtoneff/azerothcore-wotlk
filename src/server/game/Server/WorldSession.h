@@ -35,6 +35,7 @@
 #include "QueryHolder.h"
 #include "SharedDefines.h"
 #include "World.h"
+#include "WorldSessionCompat.h"
 #include <array>
 #include <atomic>
 #include <cstddef>
@@ -532,6 +533,10 @@ public:
         _currentVendorGuid = vendorGuid;
         m_currentVendorEntry = vendorEntry;
     }
+
+    // BEGIN TEMPORARY VENDOR COMPAT (remove with WorldSessionCompat.h)
+    AC_WORLDSESSION_COMPAT_MEMBERS
+    // END TEMPORARY VENDOR COMPAT
 
     ObjectGuid::LowType GetGuidLow() const;
     void SetSecurity(AccountTypes security) { _security = security; }
