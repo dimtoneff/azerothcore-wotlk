@@ -7317,6 +7317,9 @@ bool Unit::Attack(Unit* victim, bool meleeAttack)
                 if (!HasUnitState(UNIT_STATE_MELEE_ATTACKING))
                 {
                     AddUnitState(UNIT_STATE_MELEE_ATTACKING);
+                    if (Player* player = ToPlayer())
+                        player->ResetSwingErrorMsg();
+
                     SendMeleeAttackStart(victim);
                     return true;
                 }
@@ -7407,7 +7410,12 @@ bool Unit::Attack(Unit* victim, bool meleeAttack)
         setAttackTimer(OFF_ATTACK, std::max(getAttackTimer(OFF_ATTACK), getAttackTimer(BASE_ATTACK) + int32(CalculatePct(GetFloatValue(UNIT_FIELD_BASEATTACKTIME), 50))));
 
     if (meleeAttack)
+    {
+        if (Player* player = ToPlayer())
+            player->ResetSwingErrorMsg();
+
         SendMeleeAttackStart(victim);
+    }
 
     return true;
 }
