@@ -1,3 +1,4 @@
+-- DB update 2026_12_26_01 -> 2026_12_26_02
 --
 -- Crimson Courier (12337) leads her four Crimson Bodyguards (13118), who walk around her
 DELETE FROM `creature_formations` WHERE `memberGUID` IN (92287, 92288, 92289, 92290, 92291);
