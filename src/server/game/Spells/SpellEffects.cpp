@@ -5133,7 +5133,11 @@ void Spell::EffectSkinning(SpellEffIndex /*effIndex*/)
         unitCaster->ToPlayer()->GetSession()->DoLootRelease(lootGuid);
 
     creature->RemoveUnitFlag(UNIT_FLAG_SKINNABLE);
-    creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
+    if (!creature->GetCreatureTemplate()->SkinLootId ||
+        !LootTemplates_Skinning.HaveLootFor(creature->GetCreatureTemplate()->SkinLootId))
+        creature->RemoveDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
+    else
+        creature->SetDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
     unitCaster->ToPlayer()->SendLoot(creature->GetGUID(), LOOT_SKINNING);
 
     int32 reqValue = targetLevel < 10 ? 0 : targetLevel < 20 ? (targetLevel - 10) * 10 : targetLevel * 5;

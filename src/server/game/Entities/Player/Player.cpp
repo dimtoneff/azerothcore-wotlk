@@ -8645,6 +8645,8 @@ void Player::SendLoot(ObjectGuid guid, LootType loot_type)
             break;
     }
 
+    LootType const prevLootType = loot->loot_type;
+
     // need know merged fishing/corpse loot type for achievements
     loot->loot_type = loot_type;
 
@@ -8656,6 +8658,31 @@ void Player::SendLoot(ObjectGuid guid, LootType loot_type)
 
     if (permission != NONE_PERMISSION)
     {
+        // An already-generated empty corpse must not open a loot window: the client would
+        // show an empty highlight while the player stays flagged as looting.
+        if (loot_type != LOOT_PICKPOCKETING && guid.IsCreatureOrVehicle())
+        {
+            if (Creature* creature = GetMap()->GetCreature(guid))
+            {
+                if (loot_type == LOOT_CORPSE && loot->isLooted())
+                    loot->CountItemsForGroup(creature->GetLootRecipientGroup(), creature);
+
+                if (loot->isLooted())
+                {
+                    if (!loot->HasOpenWindow())
+                    {
+                        if (prevLootType != LOOT_NONE || loot_type == LOOT_SKINNING)
+                            creature->AllLootRemovedFromCorpse();
+                        creature->RemoveDynamicFlag(UNIT_DYNFLAG_LOOTABLE);
+                        loot->clear();
+                    }
+
+                    SendLootError(guid, LOOT_ERROR_DIDNT_KILL);
+                    return;
+                }
+            }
+        }
+
         SetLootGUID(guid);
 
         sScriptMgr->OnPlayerBeforeSendLoot(this, guid, loot);
