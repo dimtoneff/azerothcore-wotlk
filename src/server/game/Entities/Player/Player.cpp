@@ -15536,7 +15536,8 @@ void Player::SetEquipmentSet(uint32 index, EquipmentSet eqset)
 
         for (EquipmentSets::iterator itr = m_EquipmentSets.begin(); itr != m_EquipmentSets.end(); ++itr)
         {
-            if ((itr->second.Guid == eqset.Guid) && (itr->first == index))
+            if (itr->second.Guid == eqset.Guid && itr->first == index &&
+                itr->second.state != EQUIPMENT_SET_DELETED)
             {
                 found = true;
                 break;
@@ -15553,6 +15554,11 @@ void Player::SetEquipmentSet(uint32 index, EquipmentSet eqset)
     EquipmentSet& eqslot = m_EquipmentSets[index];
 
     EquipmentSetUpdateState old_state = eqslot.state;
+    if (!eqset.Guid && old_state != EQUIPMENT_SET_NEW)      // replaces a set that is in the database
+    {
+        _deletedEquipmentSets.push_back(eqslot.Guid);
+        old_state = EQUIPMENT_SET_NEW;
+    }
 
     eqslot = eqset;
 
@@ -15571,6 +15577,14 @@ void Player::SetEquipmentSet(uint32 index, EquipmentSet eqset)
 
 void Player::_SaveEquipmentSets(CharacterDatabaseTransaction trans)
 {
+    for (uint64 setGuid : _deletedEquipmentSets)
+    {
+        CharacterDatabasePreparedStatement* stmt = CharacterDatabase.GetPreparedStatement(CHAR_DEL_EQUIP_SET);
+        stmt->SetData(0, setGuid);
+        trans->Append(stmt);
+    }
+    _deletedEquipmentSets.clear();
+
     for (EquipmentSets::iterator itr = m_EquipmentSets.begin(); itr != m_EquipmentSets.end();)
     {
         uint32 index = itr->first;
