@@ -24,6 +24,7 @@
 #include "ObjectGuid.h"
 #include "Optional.h"
 #include "SharedDefines.h"
+#include "WorldConfigCompat.h"
 #include <unordered_map>
 
 class WorldPacket;
