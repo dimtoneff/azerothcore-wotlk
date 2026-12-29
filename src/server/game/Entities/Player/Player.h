@@ -19,6 +19,7 @@
 #define _PLAYER_H
 
 #include "ArenaTeam.h"
+#include "BattlegroundCompat.h"
 #include "CharmInfo.h"
 #include "CinematicMgr.h"
 #include "DatabaseEnvFwd.h"
