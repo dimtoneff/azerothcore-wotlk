@@ -24,6 +24,7 @@
 #include "Log.h"
 #include "SharedDefines.h"
 #include "SpellAuraDefines.h"
+#include "SpellInfo.h"
 #include "Unit.h"
 #include <bitset>
 #include <set>

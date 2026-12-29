@@ -37,6 +37,7 @@
 #include "UpdateData.h"
 #include "UpdateFields.h"
 #include "UpdateMask.h"
+#include "WorldConfigCompat.h"
 #include <memory>
 #include <set>
 #include <sstream>
