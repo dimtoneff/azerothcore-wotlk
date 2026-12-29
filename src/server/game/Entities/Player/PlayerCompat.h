@@ -15,15 +15,21 @@
  * with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-#ifndef ACORE_BATTLEGROUND_COMPAT_H
-#define ACORE_BATTLEGROUND_COMPAT_H
+#ifndef ACORE_PLAYER_COMPAT_H
+#define ACORE_PLAYER_COMPAT_H
 
-// Temporary develop-only shim restoring Player.h's pre-#29525 transitive include of
-// Battleground.h (ArenaType, SPELL_WAITING_FOR_RESURRECT, BattlegroundDesertionType)
-// for unmodified upstream modules. Cycle-free: Battleground.h's transitive closure
-// does not include Player.h.
-// Delete this header and its hook in Player.h once modules include Battleground.h
+// Temporary develop-only shim restoring the six includes removed from Player.h by
+// #29525 (ebc472e27) so unmodified upstream modules keep compiling with ArenaType,
+// SPELL_WAITING_FOR_RESURRECT, BattlegroundDesertionType, sCharacterCache,
+// GameTime::, SpellInfo and WorldSession. Safe by construction: Player.h had all
+// six transitively before #29525.
+// Delete this header and its hook in Player.h once modules include those headers
 // directly (remove after 2026-12-31).
 #include "Battleground.h"
+#include "CharacterCache.h"
+#include "DBCStores.h"
+#include "GameTime.h"
+#include "SpellInfo.h"
+#include "WorldSession.h"
 
-#endif // ACORE_BATTLEGROUND_COMPAT_H
+#endif // ACORE_PLAYER_COMPAT_H

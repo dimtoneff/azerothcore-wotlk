@@ -19,7 +19,6 @@
 #define _PLAYER_H
 
 #include "ArenaTeam.h"
-#include "BattlegroundCompat.h"
 #include "CharmInfo.h"
 #include "CinematicMgr.h"
 #include "DatabaseEnvFwd.h"
@@ -32,6 +31,7 @@
 #include "MapReference.h"
 #include "Optional.h"
 #include "PetDefines.h"
+#include "PlayerCompat.h"
 #include "PlayerDefines.h"
 #include "PlayerSettings.h"
 #include "PlayerTaxi.h"
