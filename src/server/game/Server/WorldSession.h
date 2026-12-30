@@ -24,24 +24,28 @@
 
 #include "AccountMgr.h"
 #include "AddonMgr.h"
+#include "AsyncCallbackProcessor.h"
 #include "AuthDefines.h"
 #include "CircularBuffer.h"
 #include "Common.h"
 #include "DatabaseEnv.h"
 #include "Duration.h"
 #include "GossipDef.h"
+#include "LockedQueue.h"
+#include "ObjectGuid.h"
 #include "Optional.h"
 #include "Packet.h"
 #include "QueryHolder.h"
 #include "SharedDefines.h"
-#include "World.h"
 #include "WorldSessionCompat.h"
 #include <array>
 #include <atomic>
 #include <cstddef>
+#include <list>
 #include <map>
 #include <memory>
 #include <set>
+#include <unordered_map>
 #include <utility>
 #include <vector>
 
