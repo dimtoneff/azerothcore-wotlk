@@ -2189,6 +2189,8 @@ public:
     // Movement info
     Movement::MoveSpline* movespline;
 
+    void BuildUpdate(UpdateDataMapType& data_map) override;
+
 protected:
     explicit Unit();
 
@@ -2313,9 +2315,13 @@ private:
     [[nodiscard]] float GetCombatRatingReduction(CombatRating cr) const;
     [[nodiscard]] uint32 GetCombatRatingDamageReduction(CombatRating cr, float rate, float cap, uint32 damage) const;
 
-    void PatchValuesUpdate(ByteBuffer& valuesUpdateBuf, BuildValuesCachePosPointers& posPointers, Player* target,
-        uint32 visibleFlag);
-    void InvalidateValuesUpdateCache() { _valuesUpdateCache.clear(); }
+    void PatchValuesUpdate(ByteBuffer& valuesUpdateBuf, BuildValuesCachePosPointers const& posPointers, uint32 posOffset,
+        Player* target, uint32 visibleFlag);
+    void InvalidateValuesUpdateCache()
+    {
+        if (!_valuesUpdateCache.empty())
+            _valuesUpdateCache.clear();
+    }
 
     [[nodiscard]] float processDummyAuras(float TakenTotalMod) const;
 
@@ -2360,7 +2366,7 @@ private:
 
     std::unique_ptr<SpellHistory> _spellHistory;
 
-    typedef std::unordered_map<uint64 /*visibleFlag(uint32) + updateType(uint8)*/, BuildValuesCachedBuffer>  ValuesUpdateCache;
+    typedef std::vector<std::pair<uint64 /*visibleFlag(uint32) + updateType(uint8)*/, BuildValuesCachedBuffer>> ValuesUpdateCache;
     ValuesUpdateCache _valuesUpdateCache;
 
     float _attackPowerModPos[2]{}; // 0 = melee, 1 = ranged
