@@ -17027,3 +17027,331 @@ void Player::SendSystemMessage(std::string_view msg, bool escapeCharacters)
 {
     ChatHandler(GetSession()).SendSysMessage(msg, escapeCharacters);
 }
+
+// BEGIN TEMPORARY PLAYER MOVEMENT COMPAT (remove with PlayerMovementCompat.h)
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(push)
+#pragma warning(disable : 4996)
+#endif
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif
+
+bool Player::TeleportTo(uint32 mapid, float x, float y, float z, float orientation, uint32 options, Unit* target, bool newInstance, uint32 instanceId)
+{
+    return GetMovementMgr().TeleportTo(mapid, x, y, z, orientation, options, target, newInstance, instanceId);
+}
+
+bool Player::TeleportTo(WorldLocation const& loc, uint32 options, Unit* target, uint32 instanceId)
+{
+    return GetMovementMgr().TeleportTo(loc, options, target, instanceId);
+}
+
+bool Player::TeleportToEntryPoint()
+{
+    return GetMovementMgr().TeleportToEntryPoint();
+}
+
+WorldLocation& Player::GetTeleportDest()
+{
+    return GetMovementMgr().GetTeleportDest();
+}
+
+WorldLocation const& Player::GetTeleportDest() const
+{
+    return GetMovementMgr().GetTeleportDest();
+}
+
+uint32 Player::GetTeleportDestInstanceId() const
+{
+    return GetMovementMgr().GetTeleportDestInstanceId();
+}
+
+bool Player::IsBeingTeleported() const
+{
+    return GetMovementMgr().IsBeingTeleported();
+}
+
+bool Player::IsBeingTeleportedNear() const
+{
+    return GetMovementMgr().IsBeingTeleportedNear();
+}
+
+bool Player::IsBeingTeleportedFar() const
+{
+    return GetMovementMgr().IsBeingTeleportedFar();
+}
+
+void Player::SetSemaphoreTeleportNear(time_t tm)
+{
+    GetMovementMgr().SetSemaphoreTeleportNear(tm);
+}
+
+void Player::SetSemaphoreTeleportFar(time_t tm)
+{
+    GetMovementMgr().SetSemaphoreTeleportFar(tm);
+}
+
+time_t Player::GetSemaphoreTeleportNear() const
+{
+    return GetMovementMgr().GetSemaphoreTeleportNear();
+}
+
+time_t Player::GetSemaphoreTeleportFar() const
+{
+    return GetMovementMgr().GetSemaphoreTeleportFar();
+}
+
+bool Player::MustDelayTeleport() const
+{
+    return GetMovementMgr().MustDelayTeleport();
+}
+
+void Player::SetMustDelayTeleport(bool setting)
+{
+    GetMovementMgr().SetMustDelayTeleport(setting);
+}
+
+bool Player::HasDelayedTeleport() const
+{
+    return GetMovementMgr().HasDelayedTeleport();
+}
+
+void Player::SetHasDelayedTeleport(bool setting)
+{
+    GetMovementMgr().SetHasDelayedTeleport(setting);
+}
+
+void Player::SetMapChangeOrderCounter()
+{
+    GetMovementMgr().SetMapChangeOrderCounter();
+}
+
+uint32 Player::GetMapChangeOrderCounter() const
+{
+    return GetMovementMgr().GetMapChangeOrderCounter();
+}
+
+uint32 Player::GetNearTeleportAckCounter() const
+{
+    return GetMovementMgr().GetNearTeleportAckCounter();
+}
+
+void Player::UpdateNearTeleportTimeout()
+{
+    GetMovementMgr().UpdateNearTeleportTimeout();
+}
+
+bool Player::IsAwaitingTeleportAck() const
+{
+    return GetMovementMgr().IsAwaitingTeleportAck();
+}
+
+bool Player::IsNearTeleportAckOverdue() const
+{
+    return GetMovementMgr().IsNearTeleportAckOverdue();
+}
+
+void Player::SetNearTeleportAckOverdue(bool overdue)
+{
+    GetMovementMgr().SetNearTeleportAckOverdue(overdue);
+}
+
+bool Player::CanTeleport() const
+{
+    return GetMovementMgr().CanTeleport();
+}
+
+void Player::SetCanTeleport(bool value)
+{
+    GetMovementMgr().SetCanTeleport(value);
+}
+
+bool Player::CanKnockback() const
+{
+    return GetMovementMgr().CanKnockback();
+}
+
+void Player::SetCanKnockback(bool value)
+{
+    GetMovementMgr().SetCanKnockback(value);
+}
+
+void Player::SetSummonPoint(WorldObject const* summoner, uint32 delay, bool asSpectator)
+{
+    GetMovementMgr().SetSummonPoint(summoner, delay, asSpectator);
+}
+
+bool Player::IsSummonAsSpectator() const
+{
+    return GetMovementMgr().IsSummonAsSpectator();
+}
+
+void Player::SetSummonAsSpectator(bool on)
+{
+    GetMovementMgr().SetSummonAsSpectator(on);
+}
+
+void Player::SummonIfPossible(bool agree, ObjectGuid summoner_guid)
+{
+    GetMovementMgr().SummonIfPossible(agree, summoner_guid);
+}
+
+void Player::CancelSummonTo(uint32 mapId, uint32 instanceId)
+{
+    GetMovementMgr().CancelSummonTo(mapId, instanceId);
+}
+
+time_t Player::GetSummonExpireTimer() const
+{
+    return GetMovementMgr().GetSummonExpireTimer();
+}
+
+void Player::SaveRecallPosition()
+{
+    GetMovementMgr().SaveRecallPosition();
+}
+
+PlayerMovementCompat::RecallProxy<PlayerMovementCompat::RecallField::Map>::operator uint32() const
+{
+    return _owner.GetMovementMgr().GetRecallPosition().GetMapId();
+}
+
+PlayerMovementCompat::RecallProxy<PlayerMovementCompat::RecallField::X>::operator float() const
+{
+    return _owner.GetMovementMgr().GetRecallPosition().GetPositionX();
+}
+
+PlayerMovementCompat::RecallProxy<PlayerMovementCompat::RecallField::Y>::operator float() const
+{
+    return _owner.GetMovementMgr().GetRecallPosition().GetPositionY();
+}
+
+PlayerMovementCompat::RecallProxy<PlayerMovementCompat::RecallField::Z>::operator float() const
+{
+    return _owner.GetMovementMgr().GetRecallPosition().GetPositionZ();
+}
+
+PlayerMovementCompat::RecallProxy<PlayerMovementCompat::RecallField::O>::operator float() const
+{
+    return _owner.GetMovementMgr().GetRecallPosition().GetOrientation();
+}
+
+bool Player::IsFallingByClient() const
+{
+    return GetMovementMgr().IsFallingByClient();
+}
+
+void Player::SetFallInformation(uint32 time, float z)
+{
+    GetMovementMgr().SetFallInformation(time, z);
+}
+
+void Player::UpdateFallInformationIfNeed(MovementInfo const& minfo, uint16 opcode)
+{
+    GetMovementMgr().UpdateFallInformationIfNeed(minfo, opcode);
+}
+
+void Player::HandleFall(MovementInfo const& movementInfo)
+{
+    GetMovementMgr().HandleFall(movementInfo);
+}
+
+bool Player::IsExpectingChangeTransport() const
+{
+    return GetMovementMgr().IsExpectingChangeTransport();
+}
+
+void Player::SetExpectingChangeTransport(bool state)
+{
+    GetMovementMgr().SetExpectingChangeTransport(state);
+}
+
+uint32 Player::GetPendingFlightChange() const
+{
+    return GetMovementMgr().GetPendingFlightChange();
+}
+
+void Player::SetPendingFlightChange(uint32 counter)
+{
+    GetMovementMgr().SetPendingFlightChange(counter);
+}
+
+Optional<bool> Player::GetPendingCanFlyResync() const
+{
+    return GetMovementMgr().GetPendingCanFlyResync();
+}
+
+void Player::SetPendingCanFlyResync(bool enable)
+{
+    GetMovementMgr().SetPendingCanFlyResync(enable);
+}
+
+void Player::ClearPendingCanFlyResync()
+{
+    GetMovementMgr().ClearPendingCanFlyResync();
+}
+
+void Player::ResyncCanFlyToClient()
+{
+    GetMovementMgr().ResyncCanFlyToClient();
+}
+
+void Player::OnMoveRootSent(bool apply, Optional<uint32> counter)
+{
+    GetMovementMgr().OnMoveRootSent(apply, counter);
+}
+
+void Player::OnMoveRootAcked(bool pendingLanding)
+{
+    GetMovementMgr().OnMoveRootAcked(pendingLanding);
+}
+
+void Player::OnKnockbackSent()
+{
+    GetMovementMgr().OnKnockbackSent();
+}
+
+void Player::OnMoveLanding()
+{
+    GetMovementMgr().OnMoveLanding();
+}
+
+bool Player::MatchesPendingRoot(uint32 counter) const
+{
+    return GetMovementMgr().MatchesPendingRoot(counter);
+}
+
+bool Player::MatchesPendingUnroot(uint32 counter) const
+{
+    return GetMovementMgr().MatchesPendingUnroot(counter);
+}
+
+void Player::ClearPendingUnroot()
+{
+    GetMovementMgr().ClearPendingUnroot();
+}
+
+void Player::SetPendingKnockback(Optional<uint32> counter)
+{
+    GetMovementMgr().SetPendingKnockback(counter);
+}
+
+bool Player::MatchesPendingKnockback(uint32 counter) const
+{
+    return GetMovementMgr().MatchesPendingKnockback(counter);
+}
+
+bool Player::IsRootEnforced() const
+{
+    return GetMovementMgr().IsRootEnforced();
+}
+
+#if AC_COMPILER == AC_COMPILER_GNU
+#pragma GCC diagnostic pop
+#endif
+#if AC_COMPILER == AC_COMPILER_MICROSOFT
+#pragma warning(pop)
+#endif
+// END TEMPORARY PLAYER MOVEMENT COMPAT

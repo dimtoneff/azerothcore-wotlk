@@ -34,6 +34,7 @@
 #include "PetDefines.h"
 #include "PlayerCompat.h"
 #include "PlayerDefines.h"
+#include "PlayerMovementCompat.h"
 #include "PlayerSettings.h"
 #include "PlayerTaxi.h"
 #include "QuestDef.h"
@@ -1092,6 +1093,10 @@ public:
     // Teleports, summon offers, falls and movement acks
     [[nodiscard]] PlayerMovementMgr& GetMovementMgr() { return *_movementMgr; }
     [[nodiscard]] PlayerMovementMgr const& GetMovementMgr() const { return *_movementMgr; }
+
+    // BEGIN TEMPORARY PLAYER MOVEMENT COMPAT (remove with PlayerMovementCompat.h)
+    AC_PLAYER_MOVEMENT_COMPAT_MEMBERS
+    // END TEMPORARY PLAYER MOVEMENT COMPAT
 
     bool Create(ObjectGuid::LowType guidlow, CharacterCreateInfo* createInfo);
 
