@@ -27,6 +27,7 @@ jobs:
         os:
           - macos-15
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 150
     name: ${{ matrix.os }}
     steps:
       - name: Checkout AzerothCore
