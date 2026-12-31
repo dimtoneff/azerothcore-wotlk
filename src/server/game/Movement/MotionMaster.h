@@ -20,6 +20,7 @@
 
 #include "Common.h"
 #include "Errors.h"
+#include "MotionMasterCompat.h"
 #include "MoveSplineInitArgs.h"
 #include "ObjectGuid.h"
 #include "PathGenerator.h"
