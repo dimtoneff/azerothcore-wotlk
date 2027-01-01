@@ -22,7 +22,7 @@
 // CONFIG_*, sSpellStore and GOState being pulled in transitively by public game
 // headers before #29509 and #29525 decoupled WorldConfig and Player.h.
 // Delete this header and its hook in Object.h once modules include those headers
-// directly (remove after 2026-12-31).
+// directly (remove after 2027-05-31).
 #include "Config.h"
 #include "DBCStores.h"
 #include "GameObjectData.h"

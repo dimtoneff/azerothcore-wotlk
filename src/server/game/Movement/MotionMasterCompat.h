@@ -21,7 +21,7 @@
 // Temporary develop-only shim restoring the include dropped from MotionMaster.h
 // by #29669 (b25b8f053) so unmodified modules using Unit::movespline keep
 // compiling. Delete this header and its hook in MotionMaster.h once modules
-// include "Spline/MoveSpline.h" directly (remove after 2027-06-30).
+// include "Spline/MoveSpline.h" directly (remove after 2027-05-31).
 #include "Spline/MoveSpline.h"
 
 #endif // ACORE_MOTIONMASTER_COMPAT_H

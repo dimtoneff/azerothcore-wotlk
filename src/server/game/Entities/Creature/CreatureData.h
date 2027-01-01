@@ -393,10 +393,10 @@ struct CreatureData : public SpawnData
     // Compatibility for modules that still read creature_multispawn's two
     // alternates. Filled from `spawn_entry` after it loads.
     [[deprecated("temporary creature_multispawn compat shim - use GetSpawnEntries(); "
-                 "remove after 2026-12-31")]]
+                 "remove after 2027-05-31")]]
     uint32 id2{0};
     [[deprecated("temporary creature_multispawn compat shim - use GetSpawnEntries(); "
-                 "remove after 2026-12-31")]]
+                 "remove after 2027-05-31")]]
     uint32 id3{0};
     uint32 displayid{0};
     int8 equipmentId{0};

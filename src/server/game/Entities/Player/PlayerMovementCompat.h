@@ -24,14 +24,14 @@
 // the header-decoupling win of #29651. Forwarding definitions live in Player.cpp.
 // Delete this header, the AC_PLAYER_MOVEMENT_COMPAT_MEMBERS hook in Player.h and
 // the forwarding block in Player.cpp once modules call GetMovementMgr() directly
-// (remove after 2027-06-30).
+// (remove after 2027-05-31).
 
 struct MovementInfo;
 class Player;
 
 #define AC_PLAYER_MOVEMENT_COMPAT_DEPRECATED(method) \
     [[deprecated("temporary PlayerMovementMgr compat shim - use GetMovementMgr()." method \
-                 "(); remove after 2027-06-30")]]
+                 "(); remove after 2027-05-31")]]
 
 namespace PlayerMovementCompat
 {

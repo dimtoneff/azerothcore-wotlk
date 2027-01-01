@@ -30,7 +30,7 @@
 // session before buying from the creature's own list.
 #define AC_WORLDSESSION_COMPAT_MEMBERS \
     [[deprecated("temporary vendor compat shim - use SetCurrentVendor(vendorGuid, vendorEntry); " \
-                 "remove after 2027-06-30")]] \
+                 "remove after 2027-05-31")]] \
     void SetCurrentVendor(uint32 vendorEntry) \
     { \
         _currentVendorGuid = ObjectGuid::Empty; \

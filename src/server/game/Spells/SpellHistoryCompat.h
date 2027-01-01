@@ -44,28 +44,28 @@ namespace SpellHistoryCompat
         explicit GlobalCooldownMgrProxy(SpellHistory* history) : _history(history) { }
 
         [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                     "HasGlobalCooldown(); remove after 2026-12-31")]]
+                     "HasGlobalCooldown(); remove after 2027-05-31")]]
         bool HasGlobalCooldown(SpellInfo const* spellInfo) const
         {
             return _history->HasGlobalCooldown(spellInfo);
         }
 
         [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                     "GetRemainingGlobalCooldown(); remove after 2026-12-31")]]
+                     "GetRemainingGlobalCooldown(); remove after 2027-05-31")]]
         uint32 GetGlobalCooldown(SpellInfo const* spellInfo) const
         {
             return _history->GetRemainingGlobalCooldown(spellInfo);
         }
 
         [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                     "AddGlobalCooldown(); remove after 2026-12-31")]]
+                     "AddGlobalCooldown(); remove after 2027-05-31")]]
         void AddGlobalCooldown(SpellInfo const* spellInfo, uint32 duration)
         {
             _history->AddGlobalCooldown(spellInfo, duration);
         }
 
         [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                     "CancelGlobalCooldown(); remove after 2026-12-31")]]
+                     "CancelGlobalCooldown(); remove after 2027-05-31")]]
         void CancelGlobalCooldown(SpellInfo const* spellInfo) { _history->CancelGlobalCooldown(spellInfo); }
 
     private:
@@ -117,10 +117,10 @@ namespace SpellHistoryCompat
 // Expands to inline Unit members. Keep this hook out of Unit's cooldown method block.
 #define AC_SPELLHISTORY_COMPAT_MEMBERS \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "HasCooldown(spellId, 0, true); remove after 2026-12-31")]] \
+                 "HasCooldown(spellId, 0, true); remove after 2027-05-31")]] \
     virtual bool HasSpellCooldown(uint32 spellId) const { return GetSpellHistory()->HasCooldown(spellId, 0, true); } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "AddCooldown(); remove after 2026-12-31")]] \
+                 "AddCooldown(); remove after 2027-05-31")]] \
     /* needSendToClient is not emulated (no caller passes it); new SpellHistory sends \
        entries to clients on relog where the old flag=false did not. */ \
     virtual void AddSpellCooldown(uint32 spellId, uint32 itemId, uint32 durationMs, \
@@ -131,28 +131,28 @@ namespace SpellHistoryCompat
             GetSpellHistory()->AnnounceToSpectators(SpellHistory::SpellCooldownKey{spellId, 0}, durationMs); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "ResetCooldown(); remove after 2026-12-31")]] \
+                 "ResetCooldown(); remove after 2027-05-31")]] \
     void RemoveSpellCooldown(uint32 spellId, bool update = false) \
     { \
         GetSpellHistory()->ResetCooldown(spellId, update); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "ResetAllCooldowns(); remove after 2026-12-31")]] \
+                 "ResetAllCooldowns(); remove after 2027-05-31")]] \
     void RemoveAllSpellCooldown() { GetSpellHistory()->ResetAllCooldowns(); } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     uint32 GetSpellCooldownDelay(uint32 spellId) const \
     { \
         return SpellHistoryCompat::GetRemainingSpellCooldown(GetSpellHistory(), spellId); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     uint32 GetSpellCooldown(uint32 spellId) const \
     { \
         return SpellHistoryCompat::GetRemainingSpellCooldown(GetSpellHistory(), spellId); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     /* Read-only detached snapshot: only .category is faithful. .end is rebuilt from \
        game-ms + remaining; do not use it for new timing decisions. maxduration is \
        unavailable (0) and needSendToClient is not preserved. */ \
@@ -161,37 +161,37 @@ namespace SpellHistoryCompat
         return SpellHistoryCompat::BuildSpellCooldownSnapshot(GetSpellHistory()); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     SpellHistoryCompat::SpellCooldowns GetSpellCooldownMap() \
     { \
         return static_cast<Unit const*>(this)->GetSpellCooldownMap(); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     SpellHistoryCompat::SpellCooldowns GetSpellCooldowns() const \
     { \
         return SpellHistoryCompat::BuildSpellCooldownSnapshot(GetSpellHistory()); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "GetSpellCooldowns(); remove after 2026-12-31")]] \
+                 "GetSpellCooldowns(); remove after 2027-05-31")]] \
     SpellHistoryCompat::SpellCooldowns GetSpellCooldowns() \
     { \
         return static_cast<Unit const*>(this)->GetSpellCooldowns(); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "HasItemCooldown(); remove after 2026-12-31")]] \
+                 "HasItemCooldown(); remove after 2027-05-31")]] \
     virtual bool HasSpellItemCooldown(uint32 spellId, uint32 itemId) const \
     { \
         return GetSpellHistory()->HasItemCooldown(spellId, itemId); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "ModifyCooldown(); remove after 2026-12-31")]] \
+                 "ModifyCooldown(); remove after 2027-05-31")]] \
     void ModifySpellCooldown(uint32 spellId, int32 cooldownModMs) \
     { \
         GetSpellHistory()->ModifyCooldown(spellId, cooldownModMs); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "ResetCooldowns(); remove after 2026-12-31")]] \
+                 "ResetCooldowns(); remove after 2027-05-31")]] \
     void RemoveCategoryCooldown(uint32 cat) \
     { \
         GetSpellHistory()->ResetCooldowns([cat](SpellHistory::CooldownStorageType::iterator const& itr) \
@@ -200,33 +200,33 @@ namespace SpellHistoryCompat
         }, true); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "StartCooldown(); remove after 2026-12-31")]] \
+                 "StartCooldown(); remove after 2027-05-31")]] \
     void AddSpellAndCategoryCooldowns(SpellInfo const* info, uint32 itemId, \
                                       Spell* spell = nullptr, bool infinityCooldown = false) \
     { \
         GetSpellHistory()->StartCooldown(info, itemId, spell, infinityCooldown); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "SendCooldownEvent(); remove after 2026-12-31")]] \
+                 "SendCooldownEvent(); remove after 2027-05-31")]] \
     void SendCooldownEvent(SpellInfo const* info, uint32 itemId = 0, \
                            Spell* spell = nullptr, bool setCooldown = true) \
     { \
         GetSpellHistory()->SendCooldownEvent(info, itemId, spell, setCooldown); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "LockSpellSchool(); remove after 2026-12-31")]] \
+                 "LockSpellSchool(); remove after 2027-05-31")]] \
     virtual void ProhibitSpellSchool(SpellSchoolMask mask, uint32 ms) \
     { \
         GetSpellHistory()->LockSpellSchool(mask, ms); \
     } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "IsSchoolLocked(); remove after 2026-12-31")]] \
+                 "IsSchoolLocked(); remove after 2027-05-31")]] \
     bool IsSpellProhibited(SpellSchoolMask mask) const { return GetSpellHistory()->IsSchoolLocked(mask); } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()->" \
-                 "ResetSchoolLockouts(); remove after 2026-12-31")]] \
+                 "ResetSchoolLockouts(); remove after 2027-05-31")]] \
     void ClearProhibitedSpellTimers() { GetSpellHistory()->ResetSchoolLockouts(); } \
     [[deprecated("temporary SpellHistory compat shim — use GetSpellHistory()" \
-                 " for global cooldowns; remove after 2026-12-31")]] \
+                 " for global cooldowns; remove after 2027-05-31")]] \
     SpellHistoryCompat::GlobalCooldownMgrProxy GetGlobalCooldownMgr() \
     { \
         return SpellHistoryCompat::GlobalCooldownMgrProxy(GetSpellHistory()); \

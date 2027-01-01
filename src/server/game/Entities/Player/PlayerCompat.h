@@ -24,7 +24,7 @@
 // GameTime::, SpellInfo and WorldSession. Safe by construction: Player.h had all
 // six transitively before #29525.
 // Delete this header and its hook in Player.h once modules include those headers
-// directly (remove after 2026-12-31).
+// directly (remove after 2027-05-31).
 #include "Battleground.h"
 #include "CharacterCache.h"
 #include "DBCStores.h"
