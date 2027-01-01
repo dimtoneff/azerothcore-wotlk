@@ -68,3 +68,6 @@ jobs:
           CXX: ${{ matrix.compiler.CXX }}
           pch: true
           modules: true   # optional: include modules in PCH build
+      - name: ccache stats
+        if: ${{ !cancelled() }}
+        run: bash apps/ci/ci-ccache-stats.sh

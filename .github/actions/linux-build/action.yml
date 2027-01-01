@@ -43,6 +43,8 @@ inputs:
       before the dry run
     required: false
     type: string
+# GitHub shows all the steps in here as a single one, so workflows using this action
+# have their own "ccache stats" step right after it
 runs:
   using: composite
   steps:
@@ -242,7 +244,3 @@ runs:
         else
           exit 0
         fi
-
-    - name: ccache stats
-      shell: bash
-      run: ccache -s || true

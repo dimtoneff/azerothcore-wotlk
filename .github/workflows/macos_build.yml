@@ -62,5 +62,5 @@ jobs:
         shell: bash
         run: source ./apps/ci/mac/ci-compile.sh
       - name: ccache stats
-        shell: bash
-        run: ccache -s || true
+        if: ${{ !cancelled() }}
+        run: bash apps/ci/ci-ccache-stats.sh

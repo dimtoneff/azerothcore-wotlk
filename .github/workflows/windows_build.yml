@@ -148,3 +148,9 @@ jobs:
         run: |
           export CTOOLS_BUILD=all
           ./acore.sh compiler build
+      - name: ccache stats
+        if: always()
+        shell: bash
+        env:
+          CCACHE_LOGFILE: ${{ runner.temp }}\ccache.log
+        run: bash apps/ci/ci-ccache-stats.sh -vv
