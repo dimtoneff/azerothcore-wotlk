@@ -855,7 +855,7 @@ void PathGenerator::CreateFilter()
         else
         {
             // perfect support not possible, just stay 'safe'
-            includeFlags |= (NAV_GROUND | NAV_GROUND_STEEP | NAV_WATER | NAV_MAGMA);
+            includeFlags |= (NAV_GROUND | NAV_GROUND_STEEP | NAV_WATER | NAV_MAGMA | NAV_SLIME);
         }
     }
 
