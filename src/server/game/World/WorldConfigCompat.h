@@ -19,12 +19,14 @@
 #define ACORE_WORLDCONFIG_COMPAT_H
 
 // Temporary develop-only shim for upstream modules that relied on sConfigMgr,
-// CONFIG_*, sSpellStore and GOState being pulled in transitively by public game
-// headers before #29509 and #29525 decoupled WorldConfig and Player.h.
-// Delete this header and its hook in Object.h once modules include those headers
-// directly (remove after 2027-05-31).
+// CONFIG_*, sSpellStore, GOState and the database pools (WorldDatabase,
+// CharacterDatabase, LoginDatabase) being pulled in transitively by public game
+// headers before #29509, #29525 and #29670 decoupled them.
+// Delete this header and its hooks in Object.h and IWorld.h once modules
+// include those headers directly (remove after 2027-05-31).
 #include "Config.h"
 #include "DBCStores.h"
+#include "DatabaseEnv.h"
 #include "GameObjectData.h"
 #include "WorldConfig.h"
 
